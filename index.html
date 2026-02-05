@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sacramento&display=swap">
+    <link rel="stylesheet" href="style.css"> <!-- Link to external stylesheet -->
+</head>
+
+<body>
+    <!-- Falling flower petals container -->
+    <div id="petals-container"></div>
+
+    <!-- Decorative flower corners -->
+    <div id="flower-decorations">
+        <div class="flower-corner top-left">🌸</div>
+        <div class="flower-corner top-right">🌺</div>
+        <div class="flower-corner bottom-left">🌹</div>
+        <div class="flower-corner bottom-right">💐</div>
+    </div>
+
+    <!-- Particle effects container -->
+    <div id="particles-container"></div>
+
+    <!-- Music toggle button -->
+    <button id="music-toggle" onclick="toggleMusic()">🎵</button>
+    <audio id="background-music" loop>
+        <!-- Audio will be optional - can add source later -->
+    </audio>
+
+    <div id="container">
+        <div id="image-container"></div> <!-- Container for displaying images -->
+
+        <!-- "I Love You Baby" message (hidden initially) -->
+        <div id="love-message">
+            <div id="love-text">I Love You Baby</div>
+            <div id="floating-hearts"></div>
+        </div>
+
+        <div id="text-container">
+            <div id="question">Will you be my valentine motu❤️</div> <!-- Question -->
+            <div id="options">
+                <button id="yes-button" onclick="selectOption('yes')">Yes</button> <!-- Yes button -->
+                <button id="no-button" onclick="selectOption('no')">No</button> <!-- No button -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script> <!-- Link to external JavaScript file -->
+</body>
+
+</html>

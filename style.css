@@ -1,0 +1,378 @@
+/* style.css */
+
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: 0;
+    background: linear-gradient(135deg, #FFB6C1 0%, #FFC0CB 50%, #FFE4E1 100%);
+    overflow-x: hidden;
+    position: relative;
+    min-height: 100vh;
+}
+
+#container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    position: relative;
+    z-index: 10;
+}
+
+#image-container {
+    position: relative;
+    z-index: 5;
+}
+
+#image-container img {
+    max-width: 300px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+#question {
+    font-family: 'Sacramento', cursive;
+    font-size: 52px;
+    color: #C71585;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    animation: gentle-pulse 2s ease-in-out infinite;
+}
+
+@keyframes gentle-pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+#options {
+    margin-top: 20px;
+    position: relative;
+}
+
+button {
+    padding: 10px 20px;
+    margin: 0 10px;
+    font-size: 26px;
+    font-family: 'Sacramento', cursive;
+    background-color: #FB607F;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 15px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(251, 96, 127, 0.4);
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(251, 96, 127, 0.6);
+}
+
+#no-button {
+    position: relative;
+    transition: all 0.1s ease;
+    z-index: 50;
+}
+
+/* Falling Petals */
+#petals-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.petal {
+    position: absolute;
+    font-size: 20px;
+    opacity: 0.7;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-10vh) rotate(0deg);
+        opacity: 0.7;
+    }
+
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Flower Decorations */
+#flower-decorations {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.flower-corner {
+    position: absolute;
+    font-size: 60px;
+    opacity: 0.6;
+    animation: rotate-gentle 10s ease-in-out infinite;
+}
+
+.flower-corner.top-left {
+    top: 20px;
+    left: 20px;
+}
+
+.flower-corner.top-right {
+    top: 20px;
+    right: 20px;
+}
+
+.flower-corner.bottom-left {
+    bottom: 20px;
+    left: 20px;
+}
+
+.flower-corner.bottom-right {
+    bottom: 20px;
+    right: 20px;
+}
+
+@keyframes rotate-gentle {
+
+    0%,
+    100% {
+        transform: rotate(0deg);
+    }
+
+    50% {
+        transform: rotate(15deg);
+    }
+}
+
+/* I Love You Baby Message */
+#love-message {
+    display: none;
+    position: relative;
+    z-index: 20;
+    margin-top: 30px;
+}
+
+#love-text {
+    font-family: 'Sacramento', cursive;
+    font-size: 80px;
+    color: #FF1493;
+    text-shadow: 0 0 20px rgba(255, 20, 147, 0.8),
+        0 0 40px rgba(255, 20, 147, 0.6);
+    animation: love-entrance 2s ease-out forwards,
+        glow-pulse 2s ease-in-out infinite 2s;
+}
+
+@keyframes love-entrance {
+    0% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes glow-pulse {
+
+    0%,
+    100% {
+        text-shadow: 0 0 20px rgba(255, 20, 147, 0.8),
+            0 0 40px rgba(255, 20, 147, 0.6);
+    }
+
+    50% {
+        text-shadow: 0 0 30px rgba(255, 20, 147, 1),
+            0 0 60px rgba(255, 20, 147, 0.8),
+            0 0 80px rgba(255, 105, 180, 0.6);
+    }
+}
+
+/* Floating Hearts */
+#floating-hearts {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.floating-heart {
+    position: absolute;
+    font-size: 30px;
+    opacity: 0.8;
+    animation: float-up 3s ease-in infinite;
+}
+
+@keyframes float-up {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateY(-200px) scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* Particles Container */
+#particles-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.particle {
+    position: absolute;
+    font-size: 15px;
+    opacity: 0.6;
+    animation: particle-float 4s ease-in-out infinite;
+}
+
+@keyframes particle-float {
+
+    0%,
+    100% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity: 0.6;
+    }
+
+    50% {
+        transform: translateY(-30px) translateX(20px) rotate(180deg);
+        opacity: 1;
+    }
+}
+
+.sparkle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #FFD700;
+    border-radius: 50%;
+    opacity: 0;
+    animation: sparkle-shine 2s ease-in-out infinite;
+}
+
+@keyframes sparkle-shine {
+
+    0%,
+    100% {
+        opacity: 0;
+        transform: scale(0);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.5);
+    }
+}
+
+/* Music Toggle Button */
+#music-toggle {
+    position: fixed;
+    top: 20px;
+    right: 80px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #FF69B4, #FF1493);
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 100;
+    box-shadow: 0 4px 15px rgba(255, 20, 147, 0.4);
+    transition: all 0.3s ease;
+}
+
+#music-toggle:hover {
+    transform: scale(1.1) rotate(15deg);
+    box-shadow: 0 6px 20px rgba(255, 20, 147, 0.6);
+}
+
+#music-toggle.playing {
+    animation: music-pulse 1s ease-in-out infinite;
+}
+
+@keyframes music-pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    #question {
+        font-size: 36px;
+    }
+
+    button {
+        font-size: 20px;
+        padding: 8px 16px;
+    }
+
+    #love-text {
+        font-size: 50px;
+    }
+
+    .flower-corner {
+        font-size: 40px;
+    }
+
+    #image-container img {
+        max-width: 200px;
+    }
+
+    #music-toggle {
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+        right: 60px;
+    }
+}
+
+@media (max-width: 480px) {
+    #question {
+        font-size: 28px;
+    }
+
+    button {
+        font-size: 18px;
+        padding: 6px 12px;
+        margin: 0 5px;
+    }
+
+    #love-text {
+        font-size: 36px;
+    }
+
+    .flower-corner {
+        font-size: 30px;
+    }
+}
